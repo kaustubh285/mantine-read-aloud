@@ -1,9 +1,12 @@
-name: npm test
+name: CI
 
 on:
   pull_request:
     branches:
       - '**'
+
+permissions:
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.number || github.sha }}
@@ -13,19 +16,22 @@ jobs:
   test_pull_request:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Enable Corepack
         run: corepack enable
-      - uses: actions/setup-node@v3
+      - uses: actions/setup-node@v4
         with:
           node-version-file: '.nvmrc'
           cache: 'yarn'
           cache-dependency-path: '**/yarn.lock'
       - name: Install dependencies
-        run: yarn
+        run: yarn install --immutable
       - name: Build package
         run: npm run build
       - name: Build docs
         run: npm run docs:build
-      - name: Run tests
+      # npm test runs syncpack, format check, typecheck, lint (oxlint and stylelint) and Jest
+      - name: Lint, typecheck and test
         run: npm test
