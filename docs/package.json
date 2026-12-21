@@ -1,5 +1,5 @@
 {
-  "name": "extension-template-docs",
+  "name": "mantine-read-aloud-docs",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@kaudesh/mantine-read-aloud": "workspace:*",
     "@mantine/code-highlight": "9.8.0",
     "@mantine/core": "9.8.0",
     "@mantine/hooks": "9.8.0",
@@ -22,7 +23,6 @@
     "@next/mdx": "16.2.2",
     "@tabler/icons-react": "^3.33.0",
     "@types/mdx": "^2.0.13",
-    "mantine-extension-template": "workspace:*",
     "next": "16.2.2",
     "react": "19.2.4",
     "react-dom": "19.2.4",

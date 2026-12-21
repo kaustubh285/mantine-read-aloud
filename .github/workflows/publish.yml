@@ -1,0 +1,56 @@
+name: Publish to npm
+
+# Runs only when a GitHub release is published. Uses npm trusted publishing (OIDC):
+# no npm token is stored anywhere. Add this repository and workflow file as a trusted
+# publisher in the package settings on npmjs.com before the first release.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Enable Corepack
+        run: corepack enable
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          registry-url: 'https://registry.npmjs.org'
+          cache: 'yarn'
+          cache-dependency-path: '**/yarn.lock'
+      # Trusted publishing needs npm 11.5.1 or later
+      - name: Update npm
+        run: npm install -g npm@^11.5.1
+      - name: Install dependencies
+        run: yarn install --immutable
+      - name: Check release tag matches package version
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          PACKAGE_VERSION=$(node -p "require('./package/package.json').version")
+          if [ "${RELEASE_TAG#v}" != "$PACKAGE_VERSION" ]; then
+            echo "Release tag $RELEASE_TAG does not match package/package.json version $PACKAGE_VERSION"
+            exit 1
+          fi
+      - name: Build package
+        run: npm run build
+      # The docs typecheck inside npm test reads docs/docgen.json
+      - name: Generate docs props data
+        run: npm run docgen
+      - name: Lint, typecheck and test
+        run: npm test
+      - name: Copy README and LICENSE into the package
+        run: cp README.md LICENSE package/
+      - name: Publish
+        working-directory: package
+        run: npm publish --provenance --access public

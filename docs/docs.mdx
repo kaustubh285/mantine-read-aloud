@@ -3,35 +3,55 @@ import * as demos from './demos';
 
 ## Installation
 
-<InstallScript packages="mantine-extension-template" />
+<InstallScript packages="@kaudesh/mantine-read-aloud" />
 
-## Regular demo
+Import the styles at the root of your application:
+
+```tsx
+import '@kaudesh/mantine-read-aloud/styles.css';
+```
+
+> **Status:** pre-release. The on-device Piper engine is not implemented yet, so this page uses a
+> fake engine that plays silent audio. The highlight and controls work as they will with a real voice.
+
+## Usage
 
 <Demo data={demos.usage} />
 
-## Configurator demo
+## Headless hook
 
-<Demo data={demos.configurator} />
+`useReadAloud` gives you the same playback without any UI, so you can build your own controls:
 
-## Other subtitle
+```tsx
+import { useReadAloud } from '@kaudesh/mantine-read-aloud';
 
-Other content
+function Player({ engine, text }) {
+  const { status, currentSentence, progress, play, pause, resume, stop } = useReadAloud({
+    engine,
+    text,
+  });
 
-> **Note:** This is a note
-> You can use markdown in this block as well
->
-> - List item 1
-> - List item 2
->   As well as links: [Mantine](https://mantine.dev)
->
-> And inline code `npm install mantine`
->
-> And code blocks:
->
-> ```tsx
-> import { Button } from '@mantine/core';
->
-> function App() {
->   return <Button>Hello</Button>;
-> }
-> ```
+  return (
+    <button type="button" onClick={status === 'playing' ? pause : play}>
+      {status === 'playing' ? 'Pause' : 'Play'}
+    </button>
+  );
+}
+```
+
+## Compound parts
+
+Use `ReadAloud.Controls` and `ReadAloud.Text` to change the layout:
+
+```tsx
+<ReadAloud engine={engine} text={text}>
+  <ReadAloud.Text />
+  <ReadAloud.Controls />
+</ReadAloud>
+```
+
+## Licensing
+
+The package is MIT. Speech engines that contain espeak-ng are GPL-3.0 and are never a dependency of
+this package. The default voice, `en_US-ljspeech-medium`, is trained on the LJ Speech dataset, which
+is in the public domain. Voices are downloaded at runtime and never bundled.

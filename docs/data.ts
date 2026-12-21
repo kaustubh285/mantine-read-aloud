@@ -1,5 +1,5 @@
 export interface PackageData {
-  /** Package name as in npm, for example, `mantine-extension-template` */
+  /** Package name as in npm, for example, `@kaudesh/mantine-read-aloud` */
   packageName: string;
 
   /** Description of the package, displayed below the title in documentation */
@@ -19,21 +19,20 @@ export interface PackageData {
     /** Package author name, for example, `John Doe` */
     name: string;
 
-    /** Author GitHub username, for example, `rtivital` */
+    /** Author GitHub username, for example, `kaustubh285` */
     githubUsername: string;
   };
 }
 
 export const PACKAGE_DATA: PackageData = {
-  packageName: 'mantine-extension-template',
+  packageName: '@kaudesh/mantine-read-aloud',
   packageDescription:
-    'A template for mantine extensions, includes full setup for package development and documentation',
-  mdxFileUrl:
-    'https://github.com/rtivital/mantine-extension-template/blob/master/docs/pages/index.mdx',
-  repositoryUrl: 'https://github.com/rtivital/mantine-extension-template',
-  licenseUrl: 'https://github.com/rtivital/mantine-extension-template/blob/master/LICENSE',
+    'Reads text aloud with an on-device neural voice and highlights each sentence as it plays',
+  mdxFileUrl: 'https://github.com/kaustubh285/mantine-read-aloud/blob/master/docs/docs.mdx',
+  repositoryUrl: 'https://github.com/kaustubh285/mantine-read-aloud',
+  licenseUrl: 'https://github.com/kaustubh285/mantine-read-aloud/blob/master/LICENSE',
   author: {
-    name: 'Vitaly Rtishchev',
-    githubUsername: 'rtivital',
+    name: 'Kaustubh Deshpande',
+    githubUsername: 'kaustubh285',
   },
 };

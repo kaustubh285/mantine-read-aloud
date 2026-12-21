@@ -1,14 +1,22 @@
 {
-  "name": "mantine-extension-template",
-  "version": "0.2.2",
-  "description": "A template for Mantine extensions",
-  "homepage": "https://github.com/rtivital/mantine-extension-template#readme",
+  "name": "@kaudesh/mantine-read-aloud",
+  "version": "0.0.0",
+  "description": "Mantine component and headless hook that reads text aloud with an on-device neural voice and highlights each sentence",
+  "homepage": "https://github.com/kaustubh285/mantine-read-aloud#readme",
   "packageManager": "yarn@4.0.1",
   "license": "MIT",
-  "author": "Vitaly Rtishchev <rtivital@gmail.com>",
+  "author": "Kaustubh Deshpande",
   "keywords": [
-    "extension",
-    "mantine"
+    "mantine",
+    "react",
+    "read-aloud",
+    "text-to-speech",
+    "tts",
+    "piper",
+    "accessibility"
+  ],
+  "sideEffects": [
+    "*.css"
   ],
   "main": "./dist/cjs/index.cjs",
   "module": "./dist/esm/index.mjs",
@@ -27,12 +35,16 @@
     "./styles.css": "./dist/styles.css",
     "./styles.layer.css": "./dist/styles.layer.css"
   },
-  "repository": "https://github.com/mantinedev/extension-template.git",
-  "peerDependencies": {
-    "@mantine/core": ">=7.0.0",
-    "@mantine/hooks": ">=7.0.0",
-    "react": "^18.x || ^19.x",
-    "react-dom": "^18.x || ^19.x"
+  "repository": "git+https://github.com/kaustubh285/mantine-read-aloud.git",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   },
-  "bugs": "https://github.com/rtivital/extension-template/issues"
+  "peerDependencies": {
+    "@mantine/core": "^9",
+    "@mantine/hooks": "^9",
+    "react": "^19.2",
+    "react-dom": "^19.2"
+  },
+  "bugs": "https://github.com/kaustubh285/mantine-read-aloud/issues"
 }

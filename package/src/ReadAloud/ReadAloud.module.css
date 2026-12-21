@@ -1,0 +1,56 @@
+.root {
+  --read-aloud-highlight-color: var(--mantine-primary-color-filled);
+  --read-aloud-highlight-radius: var(--mantine-radius-default);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--mantine-spacing-sm);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-xs);
+}
+
+.control {
+  flex-shrink: 0;
+}
+
+.progress {
+  flex: 1;
+  min-width: 60px;
+}
+
+/* Visible to screen readers only */
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border: 0;
+  clip-path: inset(50%);
+}
+
+.text {
+  white-space: pre-wrap;
+  line-height: var(--mantine-line-height-md);
+}
+
+.sentence {
+  border-radius: var(--read-aloud-highlight-radius);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-color 150ms ease;
+
+  &:where([data-active]) {
+    background-color: color-mix(in srgb, var(--read-aloud-highlight-color) 22%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
