@@ -1,39 +1,67 @@
-# Mantine Extension Template
+# Mantine ReadAloud
 
-This is a template repository for creating Mantine extensions. It includes all necessary configuration files and scripts to get you started.
+A [Mantine](https://mantine.dev) component and headless hook that reads text aloud with a neural voice running on the user's device, and highlights each sentence as it plays.
 
-## Get started
+> **Status: pre-release.** The on-device Piper engine is not implemented yet. The component, hook, sentence splitting and highlighting work today with a fake engine that plays silent audio.
 
-1. Click "Use this template" button at the top of the page to create a new repository based on this template.
-2. Clone the repository to your local machine and install dependencies (`yarn`)
-3. Run `nvm use` to switch to the correct node version
-4. Come up with a name for your extension and replace all occurrences of `mantine-extension-template` with your extension name
-5. Change `repository` field in [package/package.json](https://github.com/mantinedev/extension-template/blob/master/package/package.json) to point to your repository
-6. Run `npm run docgen` to generate files required for documentation
-7. To verify that everything works correctly, run `npm run build` and `npm test` to build and test your initial setup
-8. All good! Start developing your extension.
+## Installation
 
-## Local development
+```bash
+npm install @kaudesh/mantine-read-aloud
+```
 
-To develop your extension locally, run the following commands:
+Requires `@mantine/core` and `@mantine/hooks` 9, and `react` and `react-dom` 19.2 or later. Import the styles once at the root of your app:
 
-- Run `npm run storybook` to start the storybook
-- Run `npm run dev` to start the documentation
-- To regenerate props documentation, run `npm run docgen`
+```tsx
+import '@kaudesh/mantine-read-aloud/styles.css';
+// or, to control precedence with CSS layers:
+import '@kaudesh/mantine-read-aloud/styles.layer.css';
+```
 
-## Publishing package
+## Usage
 
-1. Login with your npm account by running `npm login`, if you have 2FA enabled, [generate automation token](https://docs.npmjs.com/creating-and-viewing-access-tokens) and add it to your `~/.npmrc` file
-2. Make sure that your package name is unique and does not exist on npm yet
-3. Run `npm run release:patch`, `npm run release:minor` or `npm run release:major` to publish new version of your package
+```tsx
+import { useState } from 'react';
+import { createFakeEngine, ReadAloud } from '@kaudesh/mantine-read-aloud';
 
-## Publish documentation
+function Demo() {
+  const [engine] = useState(() => createFakeEngine());
+  return <ReadAloud engine={engine} text="Hello there. This sentence is read next." />;
+}
+```
 
-By default, the documentation is deployed to GitHub Pages. The script to deploy documentation runs automatically when the package is published. In order for
-this script to work correctly, you need to make sure that `repository` field in [package/package.json](https://github.com/mantinedev/extension-template/blob/master/package/package.json) points to your repository.
+The package has three layers:
 
-To publish documentation manually, run `npm run docs:deploy`.
+- `<ReadAloud>`: a drop-in player with controls and highlighted text.
+- `ReadAloud.Controls` and `ReadAloud.Text`: compound parts for custom layouts.
+- `useReadAloud`: a headless hook with `play`, `pause`, `resume`, `stop`, `status`, `currentSentence` and `progress`, for any React UI.
 
-## README file of your extension
+The component supports the full Mantine Styles API (`classNames`, `styles`, `vars`, `unstyled`) and the CSS variables `--read-aloud-highlight-color` and `--read-aloud-highlight-radius`. It is safe to render on the server. Audio starts only from a user gesture, such as a click on Play.
 
-`README.md` file at the root repository directory (file that you are currently reading) is copied to to `package/README.md` during the build process to avoid duplication. To add content to the README file of your extension, remove extension template documentation from this file and add your own content.
+## Licensing
+
+These rules are part of the design and do not change:
+
+- **This package is MIT.**
+- **Engines are separate.** Speech engines plug in through the `ReadAloudEngine` interface. An engine that contains espeak-ng is GPL-3.0, so it is never a dependency of this package. Engines are optional or peer dependencies, and you choose the engine and accept its license.
+- **The default voice is `en_US-ljspeech-medium`.** It was trained from scratch on the [LJ Speech dataset](https://keithito.com/LJ-Speech-Dataset/), which is in the public domain.
+- **A voice's license comes from its dataset,** not from the license of the repository that hosts it. Many English Piper voices, including `lessac` and voices fine-tuned from it, come from a research-only dataset that bans commercial use. They are never used as a default.
+- **Every voice carries its dataset license and attribution** in code (`VoiceSpec.license` and `VoiceSpec.attribution`). Show attribution wherever a voice's license requires it, for example for CC BY voices.
+- **No voice, WASM or ONNX files are bundled.** Voices are downloaded at runtime, on first play.
+
+This is a reading of the licenses, not legal advice.
+
+## Development
+
+This repository is based on the [Mantine extension template](https://github.com/mantinedev/extension-template).
+
+- `npm run storybook` starts Storybook
+- `npm run dev` starts the documentation site
+- `npm test` runs syncpack, the format check, typecheck, lint and Jest
+- `npm run build` builds the package
+
+Releases are published from GitHub Actions with npm trusted publishing when a GitHub release is published. No npm token is used.
+
+## License
+
+MIT

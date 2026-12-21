@@ -144,3 +144,6 @@ package/README.md
 
 docs/next-env.d.ts
 docs/docgen.json
+
+# Private research notes, kept out of the public repo
+docs/PLAN.md
