@@ -1633,6 +1633,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@kaudesh/mantine-read-aloud@workspace:*, @kaudesh/mantine-read-aloud@workspace:package":
+  version: 0.0.0-use.local
+  resolution: "@kaudesh/mantine-read-aloud@workspace:package"
+  peerDependencies:
+    "@mantine/core": ^9
+    "@mantine/hooks": ^9
+    react: ^19.2
+    react-dom: ^19.2
+  languageName: unknown
+  linkType: soft
+
 "@keyv/serialize@npm:^1.0.3":
   version: 1.0.3
   resolution: "@keyv/serialize@npm:1.0.3"
@@ -5681,37 +5692,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"extension-template-docs@workspace:docs":
-  version: 0.0.0-use.local
-  resolution: "extension-template-docs@workspace:docs"
-  dependencies:
-    "@mantine/code-highlight": "npm:9.8.0"
-    "@mantine/core": "npm:9.8.0"
-    "@mantine/hooks": "npm:9.8.0"
-    "@mantinex/demo": "npm:^2.0.0"
-    "@mantinex/dev-icons": "npm:^2.0.0"
-    "@mantinex/mantine-header": "npm:^2.0.0"
-    "@mantinex/mantine-logo": "npm:^2.0.0"
-    "@mantinex/mantine-meta": "npm:^2.0.0"
-    "@mdx-js/loader": "npm:^3.1.0"
-    "@mdx-js/react": "npm:^3.1.0"
-    "@next/mdx": "npm:16.2.2"
-    "@tabler/icons-react": "npm:^3.33.0"
-    "@types/mdx": "npm:^2.0.13"
-    "@types/node": "npm:^22.15.24"
-    "@types/react": "npm:^19"
-    "@types/react-dom": "npm:^19"
-    mantine-extension-template: "workspace:*"
-    next: "npm:16.2.2"
-    react: "npm:19.2.4"
-    react-dom: "npm:19.2.4"
-    remark-slug: "npm:^7.0.1"
-    shiki: "npm:^3.4.2"
-    type-fest: "npm:^4.41.0"
-    typescript: "npm:6.0.2"
-  languageName: unknown
-  linkType: soft
-
 "extglob@npm:^2.0.4":
   version: 2.0.4
   resolution: "extglob@npm:2.0.4"
@@ -8436,14 +8416,34 @@ __metadata:
   languageName: node
   linkType: hard
 
-"mantine-extension-template@workspace:*, mantine-extension-template@workspace:package":
+"mantine-read-aloud-docs@workspace:docs":
   version: 0.0.0-use.local
-  resolution: "mantine-extension-template@workspace:package"
-  peerDependencies:
-    "@mantine/core": ">=7.0.0"
-    "@mantine/hooks": ">=7.0.0"
-    react: ^18.x || ^19.x
-    react-dom: ^18.x || ^19.x
+  resolution: "mantine-read-aloud-docs@workspace:docs"
+  dependencies:
+    "@kaudesh/mantine-read-aloud": "workspace:*"
+    "@mantine/code-highlight": "npm:9.8.0"
+    "@mantine/core": "npm:9.8.0"
+    "@mantine/hooks": "npm:9.8.0"
+    "@mantinex/demo": "npm:^2.0.0"
+    "@mantinex/dev-icons": "npm:^2.0.0"
+    "@mantinex/mantine-header": "npm:^2.0.0"
+    "@mantinex/mantine-logo": "npm:^2.0.0"
+    "@mantinex/mantine-meta": "npm:^2.0.0"
+    "@mdx-js/loader": "npm:^3.1.0"
+    "@mdx-js/react": "npm:^3.1.0"
+    "@next/mdx": "npm:16.2.2"
+    "@tabler/icons-react": "npm:^3.33.0"
+    "@types/mdx": "npm:^2.0.13"
+    "@types/node": "npm:^22.15.24"
+    "@types/react": "npm:^19"
+    "@types/react-dom": "npm:^19"
+    next: "npm:16.2.2"
+    react: "npm:19.2.4"
+    react-dom: "npm:19.2.4"
+    remark-slug: "npm:^7.0.1"
+    shiki: "npm:^3.4.2"
+    type-fest: "npm:^4.41.0"
+    typescript: "npm:6.0.2"
   languageName: unknown
   linkType: soft
 

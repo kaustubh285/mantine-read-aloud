@@ -8,7 +8,7 @@
     "package"
   ],
   "repository": {
-    "url": "https://github.com/mantinedev/extension-template.git",
+    "url": "git+https://github.com/kaustubh285/mantine-read-aloud.git",
     "type": "git"
   },
   "scripts": {
